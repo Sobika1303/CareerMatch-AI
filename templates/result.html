@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Resume Analysis - CareerMatch AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body class="rm-page">
+
+
+<!-- =====================================================
+     TOP NAVBAR
+     ===================================================== -->
+
+<nav class="rm-navbar">
+
+    <a href="{{ url_for('dashboard') }}"
+       class="rm-brand">
+
+        <div class="rm-brand-mark">
+            ✦
+        </div>
+
+        <div>
+            <strong>CareerMatch <span>AI</span></strong>
+            <small>Intelligent Career Platform</small>
+        </div>
+
+    </a>
+
+
+    <div class="rm-nav-status">
+
+        <span class="rm-status-dot"></span>
+
+        AI Analysis Workspace
+
+    </div>
+
+
+    <a href="{{ url_for('dashboard') }}"
+       class="rm-nav-back">
+
+        ← Dashboard
+
+    </a>
+
+</nav>
+
+
+
+<!-- =====================================================
+     MAIN WORKSPACE
+     ===================================================== -->
+
+<main class="rm-workspace">
+
+
+    <!-- =================================================
+         LEFT SIDEBAR
+         ================================================= -->
+
+    <aside class="rm-sidebar">
+
+
+        <div class="rm-sidebar-heading">
+
+            <span class="rm-sidebar-icon">
+                ✦
+            </span>
+
+            <div>
+                <strong>Resume Analysis</strong>
+                <small>AI-powered screening</small>
+            </div>
+
+        </div>
+
+
+        <!-- STEPS -->
+
+        <div class="rm-steps">
+
+
+            <div class="rm-step rm-step-active">
+
+                <div class="rm-step-number">
+                    ✓
+                </div>
+
+                <div>
+                    <strong>Resume Uploaded</strong>
+                    <span>Your file is ready</span>
+                </div>
+
+            </div>
+
+
+            <div class="rm-step-line"></div>
+
+
+            <div class="rm-step rm-step-active">
+
+                <div class="rm-step-number">
+                    ✓
+                </div>
+
+                <div>
+                    <strong>Text Extracted</strong>
+                    <span>Resume content detected</span>
+                </div>
+
+            </div>
+
+
+            <div class="rm-step-line"></div>
+
+
+            <div class="rm-step rm-step-current">
+
+                <div class="rm-step-number">
+                    3
+                </div>
+
+                <div>
+                    <strong>Job Matching</strong>
+                    <span>Compare with a role</span>
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- FILE CARD -->
+
+        <div class="rm-file-card">
+
+            <div class="rm-file-icon">
+                PDF
+            </div>
+
+            <div class="rm-file-details">
+
+                <span>CURRENT RESUME</span>
+
+                <strong>
+                    {{ filename }}
+                </strong>
+
+                <small>
+                    ✓ Successfully processed
+                </small>
+
+            </div>
+
+        </div>
+
+
+        <!-- AI CARD -->
+
+        <div class="rm-ai-card">
+
+            <div class="rm-ai-symbol">
+                ✦
+            </div>
+
+            <div>
+
+                <strong>AI Engine Ready</strong>
+
+                <p>
+                    Your resume can now be
+                    compared with a job description.
+                </p>
+
+            </div>
+
+        </div>
+
+
+    </aside>
+
+
+
+    <!-- =================================================
+         RIGHT CONTENT
+         ================================================= -->
+
+    <section class="rm-content">
+
+
+        <!-- PAGE HEADING -->
+
+        <div class="rm-page-heading">
+
+            <div>
+
+                <span class="rm-eyebrow">
+                    STEP 03 · CAREER MATCHING
+                </span>
+
+                <h1>
+                    Your resume is
+                    <span>ready.</span>
+                </h1>
+
+                <p>
+                    Review the extracted information below,
+                    then enter a job role to discover how
+                    closely your profile matches.
+                </p>
+
+            </div>
+
+
+            <div class="rm-ready-badge">
+
+                <span>●</span>
+
+                ANALYSIS READY
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             EXTRACTED RESUME
+             ================================================= -->
+
+        <div class="rm-document-card">
+
+
+            <div class="rm-document-header">
+
+                <div class="rm-document-title">
+
+                    <div class="rm-document-icon">
+                        ≡
+                    </div>
+
+                    <div>
+
+                        <span>EXTRACTED CONTENT</span>
+
+                        <h2>
+                            Resume Preview
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="rm-document-badge">
+                    TEXT EXTRACTED
+                </div>
+
+            </div>
+
+
+
+            <div class="rm-document-body">
+
+                <pre>{{ resume_text }}</pre>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- =================================================
+             JOB MATCHING
+             ================================================= -->
+
+        <div class="rm-match-section">
+
+
+            <div class="rm-match-heading">
+
+                <div class="rm-match-number">
+                    03
+                </div>
+
+                <div>
+
+                    <span>
+                        AI JOB MATCHING
+                    </span>
+
+                    <h2>
+                        Find your match
+                    </h2>
+
+                    <p>
+                        Enter the target job details and
+                        CareerMatch AI will analyze your
+                        resume against the role.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <form method="POST"
+                  action="{{ url_for('job_match') }}"
+                  class="rm-job-form">
+
+
+                <!-- JOB TITLE -->
+
+                <div class="rm-form-group">
+
+                    <label for="job_title">
+                        Job Title
+                    </label>
+
+                    <div class="rm-input-wrapper">
+
+                        <span class="rm-input-icon">
+                            ◈
+                        </span>
+
+                        <input
+                            type="text"
+                            id="job_title"
+                            name="job_title"
+                            placeholder="e.g. Data Analyst Intern"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- JOB DESCRIPTION -->
+
+                <div class="rm-form-group">
+
+                    <div class="rm-label-row">
+
+                        <label for="job_description">
+                            Job Description
+                        </label>
+
+                        <span>
+                            Paste the complete description
+                        </span>
+
+                    </div>
+
+
+                    <div class="rm-textarea-wrapper">
+
+                        <span class="rm-textarea-icon">
+                            ≋
+                        </span>
+
+                        <textarea
+                            id="job_description"
+                            name="job_description"
+                            placeholder="Paste the job description here...
+
+Example:
+• Required skills
+• Experience
+• Responsibilities
+• Qualifications"
+                            required
+                        ></textarea>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- KEEP RESUME DATA -->
+
+                <input
+                    type="hidden"
+                    name="resume_text"
+                    value="{{ resume_text }}"
+                >
+
+
+
+                <!-- ACTION -->
+
+                <div class="rm-form-footer">
+
+                    <p>
+
+                        <span>✦</span>
+
+                        AI will analyze skills,
+                        experience and semantic similarity.
+
+                    </p>
+
+
+                    <button
+                        type="submit"
+                        class="rm-match-button">
+
+                        <span>
+                            Analyze Job Match
+                        </span>
+
+                        <b>→</b>
+
+                    </button>
+
+                </div>
+
+
+            </form>
+
+        </div>
+
+
+
+        <!-- BOTTOM -->
+
+        <div class="rm-bottom-note">
+
+            <span>🔒</span>
+
+            Your resume is processed securely for
+            career analysis.
+
+        </div>
+
+
+    </section>
+
+</main>
+
+
+</body>
+</html>

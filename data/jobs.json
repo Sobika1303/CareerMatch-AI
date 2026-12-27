@@ -1,0 +1,170 @@
+[
+    {
+        "title": "Data Analyst Intern",
+        "company": "ABC Technologies",
+        "location": "Chennai",
+        "type": "Internship",
+        "skills": ["python", "sql", "pandas", "numpy", "excel", "power bi"],
+        "apply_url": "https://www.linkedin.com/jobs/search/?keywords=Data%20Analyst%20Intern&location=Chennai",
+        "apply_links": {
+            "LinkedIn": "https://www.linkedin.com/jobs/search/?keywords=Data%20Analyst%20Intern&location=Chennai",
+            "Indeed": "https://in.indeed.com/jobs?q=Data+Analyst+Intern&l=Chennai",
+            "Naukri": "https://www.naukri.com/data-analyst-intern-jobs-in-chennai",
+            "Internshala": "https://internshala.com/internships/"
+        }
+    },
+    {
+        "title": "Junior Data Analyst",
+        "company": "Data Solutions Pvt Ltd",
+        "location": "Bangalore",
+        "type": "Full Time",
+        "skills": ["python", "sql", "pandas", "power bi", "excel"],
+        "apply_url": "https://www.linkedin.com/jobs/search/?keywords=Junior%20Data%20Analyst&location=Bangalore",
+        "apply_links": {
+            "LinkedIn": "https://www.linkedin.com/jobs/search/?keywords=Junior%20Data%20Analyst&location=Bangalore",
+            "Indeed": "https://in.indeed.com/jobs?q=Junior+Data+Analyst&l=Bangalore",
+            "Naukri": "https://www.naukri.com/junior-data-analyst-jobs-in-bangalore",
+            "Internshala": "https://internshala.com/fresher-jobs/"
+        }
+    },
+    {
+        "title": "Python Developer Intern",
+        "company": "Tech Innovations",
+        "location": "Chennai",
+        "type": "Internship",
+        "skills": ["python", "django", "flask", "sql", "git"],
+        "apply_url": "https://www.linkedin.com/jobs/search/?keywords=Python%20Developer%20Intern&location=Chennai",
+        "apply_links": {
+            "LinkedIn": "https://www.linkedin.com/jobs/search/?keywords=Python%20Developer%20Intern&location=Chennai",
+            "Indeed": "https://in.indeed.com/jobs?q=Python+Developer+Intern&l=Chennai",
+            "Naukri": "https://www.naukri.com/python-developer-intern-jobs-in-chennai",
+            "Internshala": "https://internshala.com/internships/"
+        }
+    },
+    {
+        "title": "Machine Learning Intern",
+        "company": "AI Labs",
+        "location": "Hyderabad",
+        "type": "Internship",
+        "skills": ["python", "machine learning", "pandas", "numpy", "tensorflow"],
+        "apply_url": "https://www.linkedin.com/jobs/search/?keywords=Machine%20Learning%20Intern&location=Hyderabad",
+        "apply_links": {
+            "LinkedIn": "https://www.linkedin.com/jobs/search/?keywords=Machine%20Learning%20Intern&location=Hyderabad",
+            "Indeed": "https://in.indeed.com/jobs?q=Machine+Learning+Intern&l=Hyderabad",
+            "Naukri": "https://www.naukri.com/machine-learning-intern-jobs-in-hyderabad",
+            "Internshala": "https://internshala.com/internships/"
+        }
+    },
+    {
+        "title": "Frontend Developer Intern",
+        "company": "WebWorks",
+        "location": "Coimbatore",
+        "type": "Internship",
+        "skills": ["html", "css", "javascript", "react", "git"],
+        "apply_url": "https://www.linkedin.com/jobs/search/?keywords=Frontend%20Developer%20Intern&location=Coimbatore",
+        "apply_links": {
+            "LinkedIn": "https://www.linkedin.com/jobs/search/?keywords=Frontend%20Developer%20Intern&location=Coimbatore",
+            "Indeed": "https://in.indeed.com/jobs?q=Frontend+Developer+Intern&l=Coimbatore",
+            "Naukri": "https://www.naukri.com/frontend-developer-intern-jobs-in-coimbatore",
+            "Internshala": "https://internshala.com/internships/"
+        }
+    },
+    {
+        "title": "Junior Python Developer",
+        "company": "Software Solutions",
+        "location": "Bangalore",
+        "type": "Full Time",
+        "skills": ["python", "django", "flask", "sql", "git", "github"],
+        "apply_url": "https://www.linkedin.com/jobs/search/?keywords=Junior%20Python%20Developer&location=Bangalore",
+        "apply_links": {
+            "LinkedIn": "https://www.linkedin.com/jobs/search/?keywords=Junior%20Python%20Developer&location=Bangalore",
+            "Indeed": "https://in.indeed.com/jobs?q=Junior+Python+Developer&l=Bangalore",
+            "Naukri": "https://www.naukri.com/junior-python-developer-jobs-in-bangalore",
+            "Internshala": "https://internshala.com/fresher-jobs/"
+        }
+    },
+    {
+        "title": "Business Intelligence Intern",
+        "company": "Insight Analytics",
+        "location": "Chennai",
+        "type": "Internship",
+        "skills": ["sql", "power bi", "excel", "tableau", "data analysis"],
+        "apply_url": "https://www.linkedin.com/jobs/search/?keywords=Business%20Intelligence%20Intern&location=Chennai",
+        "apply_links": {
+            "LinkedIn": "https://www.linkedin.com/jobs/search/?keywords=Business%20Intelligence%20Intern&location=Chennai",
+            "Indeed": "https://in.indeed.com/jobs?q=Business+Intelligence+Intern&l=Chennai",
+            "Naukri": "https://www.naukri.com/business-intelligence-intern-jobs-in-chennai",
+            "Internshala": "https://internshala.com/internships/"
+        }
+    },
+    {
+        "title": "Data Science Intern",
+        "company": "Analytics Hub",
+        "location": "Pune",
+        "type": "Internship",
+        "skills": ["python", "pandas", "numpy", "machine learning", "sql", "data analysis"],
+        "apply_url": "https://www.linkedin.com/jobs/search/?keywords=Data%20Science%20Intern&location=Pune",
+        "apply_links": {
+            "LinkedIn": "https://www.linkedin.com/jobs/search/?keywords=Data%20Science%20Intern&location=Pune",
+            "Indeed": "https://in.indeed.com/jobs?q=Data+Science+Intern&l=Pune",
+            "Naukri": "https://www.naukri.com/data-science-intern-jobs-in-pune",
+            "Internshala": "https://internshala.com/internships/"
+        }
+    },
+    {
+        "title": "Data Engineer Intern",
+        "company": "Cloud Data Labs",
+        "location": "Bangalore",
+        "type": "Internship",
+        "skills": ["python", "sql", "pandas", "etl", "database"],
+        "apply_url": "https://www.linkedin.com/jobs/search/?keywords=Data%20Engineer%20Intern&location=Bangalore",
+        "apply_links": {
+            "LinkedIn": "https://www.linkedin.com/jobs/search/?keywords=Data%20Engineer%20Intern&location=Bangalore",
+            "Indeed": "https://in.indeed.com/jobs?q=Data+Engineer+Intern&l=Bangalore",
+            "Naukri": "https://www.naukri.com/data-engineer-intern-jobs-in-bangalore",
+            "Internshala": "https://internshala.com/internships/"
+        }
+    },
+    {
+        "title": "AI/ML Engineer - Entry Level",
+        "company": "Future AI Systems",
+        "location": "Chennai",
+        "type": "Full Time",
+        "skills": ["python", "machine learning", "scikit-learn", "tensorflow", "sql"],
+        "apply_url": "https://www.linkedin.com/jobs/search/?keywords=Entry%20Level%20Machine%20Learning%20Engineer&location=Chennai",
+        "apply_links": {
+            "LinkedIn": "https://www.linkedin.com/jobs/search/?keywords=Entry%20Level%20Machine%20Learning%20Engineer&location=Chennai",
+            "Indeed": "https://in.indeed.com/jobs?q=Entry+Level+Machine+Learning+Engineer&l=Chennai",
+            "Naukri": "https://www.naukri.com/machine-learning-engineer-jobs-in-chennai",
+            "Internshala": "https://internshala.com/fresher-jobs/"
+        }
+    },
+    {
+        "title": "SQL Developer - Fresher",
+        "company": "QueryWorks",
+        "location": "Coimbatore",
+        "type": "Full Time",
+        "skills": ["sql", "mysql", "database", "python"],
+        "apply_url": "https://www.linkedin.com/jobs/search/?keywords=SQL%20Developer%20Fresher&location=Coimbatore",
+        "apply_links": {
+            "LinkedIn": "https://www.linkedin.com/jobs/search/?keywords=SQL%20Developer%20Fresher&location=Coimbatore",
+            "Indeed": "https://in.indeed.com/jobs?q=SQL+Developer+Fresher&l=Coimbatore",
+            "Naukri": "https://www.naukri.com/sql-developer-fresher-jobs-in-coimbatore",
+            "Internshala": "https://internshala.com/fresher-jobs/"
+        }
+    },
+    {
+        "title": "Data Visualization Intern",
+        "company": "Visual Insights",
+        "location": "Hyderabad",
+        "type": "Internship",
+        "skills": ["python", "power bi", "tableau", "excel", "data analysis"],
+        "apply_url": "https://www.linkedin.com/jobs/search/?keywords=Data%20Visualization%20Intern&location=Hyderabad",
+        "apply_links": {
+            "LinkedIn": "https://www.linkedin.com/jobs/search/?keywords=Data%20Visualization%20Intern&location=Hyderabad",
+            "Indeed": "https://in.indeed.com/jobs?q=Data+Visualization+Intern&l=Hyderabad",
+            "Naukri": "https://www.naukri.com/data-visualization-intern-jobs-in-hyderabad",
+            "Internshala": "https://internshala.com/internships/"
+        }
+    }
+]

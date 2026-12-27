@@ -1,0 +1,629 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>CareerMatch AI | Opportunities</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body class="opp-page">
+
+
+<!-- =====================================================
+     NAVBAR
+     ===================================================== -->
+
+<nav class="opp-navbar">
+
+    <a href="{{ url_for('dashboard') }}"
+       class="opp-brand">
+
+        <div class="opp-brand-icon">
+            ✦
+        </div>
+
+        <div>
+            <strong>
+                CareerMatch <span>AI</span>
+            </strong>
+
+            <small>
+                Career Intelligence
+            </small>
+        </div>
+
+    </a>
+
+
+    <div class="opp-nav-center">
+
+        <span class="opp-live-dot"></span>
+
+        AI OPPORTUNITY RADAR
+
+    </div>
+
+
+    <div class="opp-nav-right">
+
+        <span>
+            Hi, {{ name }}
+        </span>
+
+        <a href="{{ url_for('logout') }}">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- =====================================================
+     MAIN
+     ===================================================== -->
+
+<main class="opp-main">
+
+
+    <!-- =================================================
+         HERO / RADAR
+         ================================================= -->
+
+    <section class="opp-hero">
+
+
+        <div class="opp-hero-content">
+
+            <span class="opp-eyebrow">
+                PERSONALIZED OPPORTUNITY DISCOVERY
+            </span>
+
+            <h1>
+                Your next career
+                <span>is closer.</span>
+            </h1>
+
+            <p>
+                CareerMatch AI scanned the skills in your resume
+                and identified opportunities that align with your
+                current profile.
+            </p>
+
+
+            <div class="opp-hero-actions">
+
+                <a href="{{ url_for('reanalyze') }}"
+                   class="opp-primary-btn">
+
+                    Analyze Resume Again
+                    <b>→</b>
+
+                </a>
+
+                <a href="{{ url_for('dashboard') }}"
+                   class="opp-secondary-btn">
+
+                    Dashboard
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- RADAR VISUAL -->
+
+        <div class="opp-radar-area">
+
+            <div class="opp-radar">
+
+                <div class="opp-radar-ring ring-one"></div>
+
+                <div class="opp-radar-ring ring-two"></div>
+
+                <div class="opp-radar-ring ring-three"></div>
+
+                <div class="opp-radar-sweep"></div>
+
+                <div class="opp-radar-center">
+                    ✦
+                </div>
+
+
+                <span class="radar-dot dot-one">
+                    <i>Data</i>
+                </span>
+
+                <span class="radar-dot dot-two">
+                    <i>AI</i>
+                </span>
+
+                <span class="radar-dot dot-three">
+                    <i>ML</i>
+                </span>
+
+                <span class="radar-dot dot-four">
+                    <i>Python</i>
+                </span>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         PROFILE STRIP
+         ================================================= -->
+
+    <section class="opp-profile-strip">
+
+
+        <div class="opp-profile-file">
+
+            <div class="opp-pdf-icon">
+                PDF
+            </div>
+
+            <div>
+
+                <span>
+                    ANALYZED RESUME
+                </span>
+
+                <strong>
+                    {{ resume_filename }}
+                </strong>
+
+            </div>
+
+        </div>
+
+
+
+        <div class="opp-profile-stat">
+
+            <strong>
+                {{ detected_skills|length }}
+            </strong>
+
+            <span>
+                Skills Detected
+            </span>
+
+        </div>
+
+
+        <div class="opp-profile-stat">
+
+            <strong>
+                {{ recommended_jobs|length }}
+            </strong>
+
+            <span>
+                Opportunities
+            </span>
+
+        </div>
+
+
+        <div class="opp-profile-status">
+
+            <span>
+                ●
+            </span>
+
+            PROFILE SCANNED
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         SKILLS
+         ================================================= -->
+
+    <section class="opp-skills-section">
+
+
+        <div class="opp-section-heading">
+
+            <div>
+
+                <span>
+                    PROFILE SIGNALS
+                </span>
+
+                <h2>
+                    Skills powering your matches
+                </h2>
+
+            </div>
+
+            <div class="opp-skill-count">
+                {{ detected_skills|length }}
+            </div>
+
+        </div>
+
+
+        <div class="opp-skill-list">
+
+            {% for skill in detected_skills %}
+
+            <div class="opp-skill">
+
+                <span>✓</span>
+
+                {{ skill|title }}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         OPPORTUNITIES
+         ================================================= -->
+
+    <section class="opp-results-section">
+
+
+        <div class="opp-results-header">
+
+            <div>
+
+                <span>
+                    AI MATCH RESULTS
+                </span>
+
+                <h2>
+                    Opportunities for you
+                </h2>
+
+                <p>
+                    Ranked using the skills detected from your resume.
+                </p>
+
+            </div>
+
+
+            <div class="opp-match-legend">
+
+                <span class="legend-high"></span>
+                Strong Match
+
+                <span class="legend-medium"></span>
+                Potential Match
+
+            </div>
+
+        </div>
+
+
+
+        {% if recommended_jobs %}
+
+
+        <div class="opp-job-list">
+
+
+            {% for job in recommended_jobs %}
+
+
+            <article class="opp-job-card">
+
+
+                <!-- MATCH -->
+
+                <div class="opp-job-match">
+
+                    <div class="opp-match-circle">
+
+                        <strong>
+                            {{ job.match_percentage }}%
+                        </strong>
+
+                    </div>
+
+                    <span>
+                        MATCH
+                    </span>
+
+                </div>
+
+
+
+                <!-- JOB INFO -->
+
+                <div class="opp-job-main">
+
+
+                    <div class="opp-job-title">
+
+                        <div class="opp-company-icon">
+                            {{ job.company[0]|upper }}
+                        </div>
+
+                        <div>
+
+                            <h3>
+                                {{ job.title }}
+                            </h3>
+
+                            <p>
+                                {{ job.company }}
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="opp-job-meta">
+
+                        <span>
+                            ◉ {{ job.location }}
+                        </span>
+
+                        <span>
+                            ◇ {{ job.type }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="opp-matched-skills">
+
+                        <label>
+                            MATCHED SKILLS
+                        </label>
+
+                        {% if job.matched_skills %}
+
+                        <div>
+
+                            {% for skill in job.matched_skills %}
+
+                            <span>
+                                ✓ {{ skill|title }}
+                            </span>
+
+                            {% endfor %}
+
+                        </div>
+
+                        {% else %}
+
+                        <p>
+                            No matching skills
+                        </p>
+
+                        {% endif %}
+
+                    </div>
+
+
+                    <p class="opp-why">
+
+                        <b>Why this match?</b>
+
+                        {{ job.why_recommended }}
+
+                    </p>
+
+                </div>
+
+
+
+                <!-- ACTION -->
+
+                <div class="opp-job-action">
+
+                    <span>
+                        {{ job.match_percentage }}% compatible
+                    </span>
+
+                    <a href="{{ job.apply_url }}"
+                       target="_blank">
+
+                        View Opportunity
+                        <b>→</b>
+
+                    </a>
+
+                </div>
+
+
+            </article>
+
+
+            {% endfor %}
+
+
+        </div>
+
+
+        {% else %}
+
+
+        <!-- EMPTY STATE -->
+
+        <div class="opp-empty">
+
+            <div class="opp-empty-icon">
+                ◌
+            </div>
+
+            <h3>
+                No matching opportunities yet
+            </h3>
+
+            <p>
+                Keep improving your skills and upload an updated
+                resume to discover more opportunities.
+            </p>
+
+            <a href="{{ url_for('reanalyze') }}">
+                Analyze Resume Again →
+            </a>
+
+        </div>
+
+
+        {% endif %}
+
+    </section>
+
+
+
+    <!-- =================================================
+         CAREER ACTION PLAN
+         ================================================= -->
+
+    <section class="opp-action-section">
+
+
+        <div class="opp-action-heading">
+
+            <span>
+                YOUR NEXT MOVE
+            </span>
+
+            <h2>
+                Turn matches into progress.
+            </h2>
+
+            <p>
+                Follow these simple steps to move from
+                discovery to application.
+            </p>
+
+        </div>
+
+
+        <div class="opp-action-grid">
+
+
+            <div class="opp-action-card">
+
+                <div class="opp-action-number">
+                    01
+                </div>
+
+                <div>
+
+                    <h3>
+                        Understand
+                    </h3>
+
+                    {% if missing_skills %}
+
+                    <p>
+                        Focus on:
+                        <strong>
+                            {{ missing_skills|join(", ")|title }}
+                        </strong>
+                    </p>
+
+                    {% else %}
+
+                    <p>
+                        Your core skills already match
+                        the selected role.
+                    </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+
+            <div class="opp-action-card">
+
+                <div class="opp-action-number">
+                    02
+                </div>
+
+                <div>
+
+                    <h3>
+                        Improve
+                    </h3>
+
+                    <p>
+                        Build missing skills through
+                        courses and practical projects.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="opp-action-card">
+
+                <div class="opp-action-number">
+                    03
+                </div>
+
+                <div>
+
+                    <h3>
+                        Apply
+                    </h3>
+
+                    <p>
+                        Choose suitable opportunities
+                        and apply with confidence.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </section>
+
+
+
+    <div class="opp-footer-note">
+
+        ✦ CareerMatch AI · Personalized with your resume
+
+    </div>
+
+
+</main>
+
+
+</body>
+</html>

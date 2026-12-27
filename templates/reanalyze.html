@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Analyze Resume - CareerMatch AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body class="ra-page">
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="ra-navbar">
+
+    <a href="{{ url_for('dashboard') }}"
+       class="ra-logo">
+
+        <span class="ra-logo-icon">✦</span>
+
+        <span>
+            CareerMatch <b>AI</b>
+        </span>
+
+    </a>
+
+
+    <div class="ra-nav-right">
+
+        <span class="ra-user">
+            Hi, {{ session.get('name', 'User') }} 👋
+        </span>
+
+        <a href="{{ url_for('dashboard') }}"
+           class="ra-nav-btn">
+
+            Dashboard
+
+        </a>
+
+        <a href="{{ url_for('logout') }}"
+           class="ra-nav-btn">
+
+            Logout
+
+        </a>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= MAIN ================= -->
+
+<main class="ra-container">
+
+
+    <!-- PAGE TITLE -->
+
+    <div class="ra-page-title">
+
+        <div>
+
+            <span class="ra-label">
+                AI CAREER WORKSPACE
+            </span>
+
+            <h1>
+                Find your
+                <span>career fit.</span>
+            </h1>
+
+            <p>
+                Select a target role and let CareerMatch AI
+                compare it with your resume.
+            </p>
+
+        </div>
+
+
+        <div class="ra-ai-status">
+
+            <span class="ra-status-dot"></span>
+
+            AI Engine Ready
+
+        </div>
+
+    </div>
+
+
+
+    <!-- ================= WORKSPACE ================= -->
+
+    <section class="ra-workspace">
+
+
+        <!-- LEFT : RESUME -->
+
+        <div class="ra-resume-panel">
+
+            <div class="ra-panel-top">
+
+                <div class="ra-panel-icon">
+                    📄
+                </div>
+
+                <div>
+
+                    <span>
+                        YOUR RESUME
+                    </span>
+
+                    <h2>
+                        Current Resume
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <div class="ra-resume-file">
+
+                <div class="ra-file-icon">
+                    PDF
+                </div>
+
+                <div>
+
+                    <strong>
+                        {{ resume_filename }}
+                    </strong>
+
+                    <small>
+                        Ready for analysis
+                    </small>
+
+                </div>
+
+                <div class="ra-check">
+                    ✓
+                </div>
+
+            </div>
+
+
+            <div class="ra-resume-info">
+
+                <div>
+                    <span>STATUS</span>
+                    <strong>Ready</strong>
+                </div>
+
+                <div>
+                    <span>ANALYSIS</span>
+                    <strong>AI Powered</strong>
+                </div>
+
+            </div>
+
+
+            <div class="ra-tip">
+
+                <span>💡</span>
+
+                <p>
+                    Your existing resume will be used.
+                    You don't need to upload it again.
+                </p>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- CENTER : FORM -->
+
+        <div class="ra-form-panel">
+
+
+            <div class="ra-form-heading">
+
+                <span class="ra-step">
+                    STEP 01
+                </span>
+
+                <h2>
+                    Choose your target role
+                </h2>
+
+                <p>
+                    Tell us which job you want to analyze.
+                </p>
+
+            </div>
+
+
+            <form method="POST"
+                  action="{{ url_for('job_match') }}"
+                  class="ra-form">
+
+
+                <!-- JOB TITLE -->
+
+                <div class="ra-input-group">
+
+                    <label for="job_title">
+                        Job Title
+                    </label>
+
+                    <div class="ra-input-wrapper">
+
+                        <span>🎯</span>
+
+                        <input
+                            type="text"
+                            id="job_title"
+                            name="job_title"
+                            placeholder="e.g. Data Analyst"
+                            required
+                        >
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- JOB DESCRIPTION -->
+
+                <div class="ra-input-group">
+
+                    <label for="job_description">
+                        Job Description
+                    </label>
+
+                    <div class="ra-textarea-wrapper">
+
+                        <span>📋</span>
+
+                        <textarea
+                            id="job_description"
+                            name="job_description"
+                            placeholder="Paste the job description here..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+                    <small class="ra-helper">
+                        Include skills, responsibilities and
+                        requirements for better matching.
+                    </small>
+
+                </div>
+
+
+                <input
+                    type="hidden"
+                    name="resume_text"
+                    value="{{ resume_text }}"
+                >
+
+
+                <!-- BUTTON -->
+
+                <button
+                    type="submit"
+                    class="ra-analyze-btn">
+
+                    <span>
+                        ✦
+                    </span>
+
+                    Analyze Compatibility
+
+                    <b>
+                        →
+                    </b>
+
+                </button>
+
+
+            </form>
+
+        </div>
+
+
+
+        <!-- RIGHT : AI PREVIEW -->
+
+        <div class="ra-ai-panel">
+
+            <div class="ra-ai-circle">
+                ✦
+            </div>
+
+
+            <span class="ra-ai-label">
+                AI MATCH ENGINE
+            </span>
+
+
+            <h2>
+                Understand your
+                <span>career fit.</span>
+            </h2>
+
+
+            <p>
+                Our AI compares your skills and resume
+                with the selected job requirements.
+            </p>
+
+
+            <div class="ra-analysis-items">
+
+                <div>
+
+                    <span class="ra-item-icon">
+                        ✓
+                    </span>
+
+                    <div>
+                        <strong>
+                            Skill Matching
+                        </strong>
+
+                        <small>
+                            Detect relevant skills
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <span class="ra-item-icon">
+                        ◉
+                    </span>
+
+                    <div>
+                        <strong>
+                            Semantic Analysis
+                        </strong>
+
+                        <small>
+                            Understand job context
+                        </small>
+                    </div>
+
+                </div>
+
+
+                <div>
+
+                    <span class="ra-item-icon">
+                        ◎
+                    </span>
+
+                    <div>
+                        <strong>
+                            Explainable AI
+                        </strong>
+
+                        <small>
+                            See why you match
+                        </small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="ra-ai-footer">
+
+                <span>
+                    Powered by CareerMatch AI
+                </span>
+
+                <span>
+                    ● READY
+                </span>
+
+            </div>
+
+        </div>
+
+
+    </section>
+
+
+
+    <!-- ================= BOTTOM INFO ================= -->
+
+    <section class="ra-bottom">
+
+        <div>
+
+            <span>01</span>
+
+            <div>
+                <strong>Resume</strong>
+                <small>Your current resume</small>
+            </div>
+
+        </div>
+
+
+        <div class="ra-line"></div>
+
+
+        <div>
+
+            <span>02</span>
+
+            <div>
+                <strong>Job Role</strong>
+                <small>Target position</small>
+            </div>
+
+        </div>
+
+
+        <div class="ra-line"></div>
+
+
+        <div>
+
+            <span>03</span>
+
+            <div>
+                <strong>AI Analysis</strong>
+                <small>Compatibility result</small>
+            </div>
+
+        </div>
+
+    </section>
+
+
+
+    <a href="{{ url_for('dashboard') }}"
+       class="ra-back">
+
+        ← Back to Dashboard
+
+    </a>
+
+
+</main>
+
+</body>
+
+</html>

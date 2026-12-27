@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+    <title>CareerMatch AI | Dashboard</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="dashboard-container">
+
+        <!-- =====================================================
+     NEW CAREERMATCH AI NAVBAR
+     ===================================================== -->
+
+<nav class="cm-navbar">
+
+    <div class="cm-brand">
+        <div class="cm-brand-icon">✦</div>
+
+        <div class="cm-brand-name">
+            CareerMatch <span>AI</span>
+        </div>
+    </div>
+
+
+    <div class="cm-nav-links">
+
+        <a href="{{ url_for('dashboard') }}" class="active">
+            Dashboard
+        </a>
+
+        <a href="{{ url_for('opportunities') }}">
+            Opportunities
+        </a>
+
+        <a href="{{ url_for('reanalyze') }}">
+            Analyze
+        </a>
+
+    </div>
+
+
+    <div class="cm-nav-profile">
+
+        <div class="cm-avatar">
+            {{ name[0]|upper }}
+        </div>
+
+        <div class="cm-profile-text">
+            <strong>{{ name }}</strong>
+            <span>Career Profile</span>
+        </div>
+
+        <a href="{{ url_for('logout') }}" class="cm-logout">
+            Logout
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- =====================================================
+     NEW HERO SECTION
+     ===================================================== -->
+
+<section class="cm-dashboard-hero">
+
+    <!-- LEFT -->
+
+    <div class="cm-hero-content">
+
+        <div class="cm-hero-tag">
+            <span class="cm-live-dot"></span>
+            AI-POWERED CAREER PLATFORM
+        </div>
+
+
+        <h1>
+            Build your
+            <span>future with AI.</span>
+        </h1>
+
+
+        <p>
+            Analyze your resume, understand your skills,
+            discover matching opportunities and find the
+            next step in your career journey.
+        </p>
+
+
+        <div class="cm-hero-actions">
+
+            {% if resume_uploaded %}
+
+            <a href="{{ url_for('reanalyze') }}"
+               class="cm-btn-primary">
+
+                Analyze Resume
+                <span>→</span>
+
+            </a>
+
+            {% else %}
+
+            <a href="{{ url_for('upload_resume') }}"
+               class="cm-btn-primary">
+
+                Analyze Resume
+                <span>→</span>
+
+            </a>
+
+            {% endif %}
+
+
+            <a href="{{ url_for('opportunities') }}"
+               class="cm-btn-secondary">
+
+                Explore Opportunities
+
+            </a>
+
+        </div>
+
+
+        <div class="cm-hero-points">
+
+            <div>
+                <b>✓</b>
+                Resume Analysis
+            </div>
+
+            <div>
+                <b>✓</b>
+                Skill Detection
+            </div>
+
+            <div>
+                <b>✓</b>
+                AI Job Matching
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT AI VISUAL -->
+
+    <div class="cm-hero-visual">
+
+        <div class="cm-glow"></div>
+
+
+        <!-- MAIN AI CARD -->
+
+        <div class="cm-ai-preview">
+
+            <div class="cm-preview-header">
+
+                <span>AI CAREER ANALYSIS</span>
+
+                <small>
+                    ● LIVE
+                </small>
+
+            </div>
+
+
+            <div class="cm-preview-icon">
+                ✦
+            </div>
+
+
+            <p class="cm-preview-label">
+                Latest Match Score
+            </p>
+
+
+            <div class="cm-preview-score">
+
+                {% if latest_match_percentage is not none %}
+
+                    {{ latest_match_percentage }}%
+
+                {% else %}
+
+                    --%
+
+                {% endif %}
+
+            </div>
+
+
+            <p class="cm-preview-role">
+
+                {% if latest_job_title %}
+
+                    {{ latest_job_title }}
+
+                {% else %}
+
+                    Analyze a job to get started
+
+                {% endif %}
+
+            </p>
+
+
+            <div class="cm-preview-progress">
+
+                <div></div>
+
+            </div>
+
+
+            <div class="cm-preview-bottom">
+
+                <span>Profile Analysis</span>
+
+                <strong>READY</strong>
+
+            </div>
+
+        </div>
+
+
+        <!-- FLOATING SKILLS CARD -->
+
+        <div class="cm-float-card cm-float-skills">
+
+            <div class="cm-float-icon">
+                ◇
+            </div>
+
+            <div>
+                <strong>Skills Detected</strong>
+
+                <small>
+                    {{ detected_skills|length }} skills
+                </small>
+            </div>
+
+        </div>
+
+
+        <!-- FLOATING OPPORTUNITY CARD -->
+
+        <div class="cm-float-card cm-float-jobs">
+
+            <div class="cm-float-icon">
+                ↗
+            </div>
+
+            <div>
+                <strong>Opportunities</strong>
+
+                <small>
+                    Find matching roles
+                </small>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================================
+     NEW STAT CARDS
+     ===================================================== -->
+
+<section class="cm-dashboard-stats">
+
+
+    <!-- RESUME -->
+
+    <div class="cm-stat">
+
+        <div class="cm-stat-icon purple">
+            ◈
+        </div>
+
+        <div class="cm-stat-info">
+
+            <span>RESUME STATUS</span>
+
+            {% if resume_uploaded %}
+
+                <h3>Uploaded</h3>
+                <p>Ready for analysis</p>
+
+            {% else %}
+
+                <h3>Not Uploaded</h3>
+                <p>Upload your resume</p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- SKILLS -->
+
+    <div class="cm-stat">
+
+        <div class="cm-stat-icon blue">
+            ◇
+        </div>
+
+        <div class="cm-stat-info">
+
+            <span>SKILLS DETECTED</span>
+
+            <h3>
+                {{ detected_skills|length }}
+            </h3>
+
+            <p>
+                Skills from your resume
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <!-- MATCH -->
+
+    <div class="cm-stat">
+
+        <div class="cm-stat-icon green">
+            ◎
+        </div>
+
+        <div class="cm-stat-info">
+
+            <span>LATEST MATCH</span>
+
+            {% if latest_match_percentage is not none %}
+
+                <h3>
+                    {{ latest_match_percentage }}%
+                </h3>
+
+                <p>
+                    Skill compatibility
+                </p>
+
+            {% else %}
+
+                <h3>--</h3>
+
+                <p>
+                    No analysis yet
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+    <!-- TARGET ROLE -->
+
+    <div class="cm-stat">
+
+        <div class="cm-stat-icon orange">
+            ◉
+        </div>
+
+        <div class="cm-stat-info">
+
+            <span>TARGET ROLE</span>
+
+            {% if latest_job_title %}
+
+                <h3 class="cm-role">
+                    {{ latest_job_title }}
+                </h3>
+
+                <p>
+                    Latest analyzed role
+                </p>
+
+            {% else %}
+
+                <h3>Not Selected</h3>
+
+                <p>
+                    Analyze a job role
+                </p>
+
+            {% endif %}
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+<!-- =====================================================
+     OLD DASHBOARD CONTENT CONTINUES
+     ===================================================== -->
+
+        <div class="career-readiness-card">
+
+            <p class="section-label">CAREER READINESS</p>
+
+            <h3>🚀 Your Current Readiness</h3>
+
+            {% if latest_final_match_percentage is not none %}
+
+            {% if latest_final_match_percentage >= 80 %}
+
+            <p class="readiness-high">
+                🌟 Highly Ready
+            </p>
+
+            <p>
+                Your profile is strongly aligned with this role.
+                You can confidently explore suitable opportunities.
+            </p>
+
+            {% elif latest_final_match_percentage >= 60 %}
+
+            <p class="readiness-medium">
+                💪 Almost Ready
+            </p>
+
+            <p>
+                You have a good foundation. Strengthen your missing
+                skills to improve your job compatibility.
+            </p>
+
+            {% else %}
+
+            <p class="readiness-low">
+                📚 Skill Building Stage
+            </p>
+
+            <p>
+                Focus on your skill gaps and recommended learning
+                before applying for highly competitive roles.
+            </p>
+
+            {% endif %}
+
+            {% else %}
+
+            <p>
+                🎯 Complete a job analysis to see your career readiness.
+            </p>
+
+            {% endif %}
+
+        </div>
+        <!-- SKILL COVERAGE -->
+
+        <section class="skill-coverage-card">
+
+            <p class="section-label">SKILL COVERAGE</p>
+
+            <h3>📊 Your Skill Profile</h3>
+
+            {% if detected_skills %}
+
+            <div class="skill-summary">
+
+                <div class="skill-summary-item">
+                    <strong>{{ detected_skills|length }}</strong>
+                    <span>Skills Detected</span>
+                </div>
+
+                <div class="skill-summary-item">
+                    <strong>{{ latest_match_percentage }}%</strong>
+                    <span>Job Skill Match</span>
+                </div>
+
+            </div>
+
+            <div class="skill-progress-bar">
+
+                <div class="skill-progress-fill" style="--skill-progress: {{ latest_match_percentage or 0 }}%;">
+                </div>
+
+            </div>
+
+            <p class="skill-progress-text">
+                Your resume matches
+                <strong>{{ latest_match_percentage or 0 }}%</strong>
+                of the detected job requirements.
+            </p>
+
+            {% else %}
+
+            <p>
+                📄 Upload and analyze your resume to see your skill profile.
+            </p>
+
+            {% endif %}
+
+        </section>
+        <!-- RESUME -->
+
+        <section class="resume-card">
+
+            <div class="resume-icon">
+                📄
+            </div>
+
+            <div class="resume-info">
+
+                <p class="section-label">
+                    YOUR RESUME
+                </p>
+
+                {% if resume_uploaded %}
+
+                <h3>
+                    {{ resume_filename }}
+                </h3>
+
+                <p>
+                    Uploaded on {{ resume_date }}
+                </p>
+
+                {% else %}
+
+                <h3>
+                    No resume uploaded yet
+                </h3>
+
+                <p>
+                    Upload your latest resume to begin your
+                    career analysis.
+                </p>
+
+                {% endif %}
+
+            </div>
+
+            <a href="{% if resume_uploaded %}{{ url_for('reanalyze') }}{% else %}{{ url_for('upload_resume') }}{% endif %}"
+                class="secondary-btn">
+
+                {% if resume_uploaded %}
+                Analyze Again →
+                {% else %}
+                Upload Resume →
+                {% endif %}
+
+            </a>
+        </section>
+
+
+        <!-- MOTIVATION -->
+
+        <section class="dashboard-motivation">
+
+            <div class="motivation-big">
+                🌟
+            </div>
+
+            <div>
+
+                <h2>
+                    Your Dream Career Is Built,
+                    Not Found.
+                </h2>
+
+                <p>
+                    Every skill you learn today brings you one step
+                    closer to the opportunity you want tomorrow.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- AI CAREER INSIGHT -->
+
+        <section class="ai-career-insight">
+
+            <div class="insight-icon">
+                🤖
+            </div>
+
+            <div class="insight-content">
+
+                <p class="section-label">
+                    AI CAREER INSIGHT
+                </p>
+
+                <h3>
+                    {{ ai_insight }}
+                </h3>
+
+                {% if latest_job_title %}
+
+                <p>
+                    Based on your latest analysis for
+                    <strong>{{ latest_job_title }}</strong>.
+                </p>
+
+                {% else %}
+
+                <p>
+                    Complete your first resume analysis to unlock
+                    personalized career insights.
+                </p>
+
+                {% endif %}
+
+            </div>
+
+        </section>
+        <!-- Detected Skills -->
+
+        <div class="skills-card">
+
+            <div class="skills-header">
+
+                <div>
+                    <p class="section-label">RESUME ANALYSIS</p>
+                    <h3>🎯 Your Detected Skills</h3>
+                </div>
+
+                <span class="skills-count">
+                    {{ detected_skills|length }} Skills
+                </span>
+
+            </div>
+
+            {% if detected_skills %}
+
+            <div class="skills-list">
+
+                {% for skill in detected_skills %}
+
+                <span class="skill-badge">
+                    ✓ {{ skill|title }}
+                </span>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="no-skills">
+                <span>📄</span>
+                <p>
+                    Upload your resume to automatically detect your skills.
+                </p>
+            </div>
+
+            {% endif %}
+
+        </div>
+        <!-- MATCH HISTORY -->
+
+        <section class="match-history-section">
+
+            <p class="section-label">YOUR ANALYSIS HISTORY</p>
+
+            <h2>📈 Recent Job Matches</h2>
+
+            {% if match_history %}
+
+            <div class="history-list">
+
+                {% for history in match_history %}
+
+                <div class="history-card">
+
+                    <div class="history-info">
+
+                        <h3>{{ history[0] }}</h3>
+
+                        <p>
+                            Checked on {{ history[3] }}
+                        </p>
+
+                    </div>
+
+                    <div class="history-score">
+
+                        <span>Match Score</span>
+
+                        <strong>{{ history[1] }}%</strong>
+
+                    </div>
+
+                    <div class="history-final">
+
+                        <span>Final Score</span>
+
+                        <strong>{{ history[2] }}%</strong>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="no-history">
+                <p>📊 No previous job analysis yet.</p>
+            </div>
+
+            {% endif %}
+
+        </section>
+        <!-- CAREER PROGRESS -->
+
+        <section class="career-progress-section">
+
+            <p class="section-label">CAREER PROGRESS</p>
+
+            <h2>📈 Your Matching Journey</h2>
+
+            {% if match_history %}
+
+            <div class="progress-summary">
+
+                <div class="progress-stat">
+                    <span>Total Analyses</span>
+                    <strong>{{ match_history|length }}</strong>
+                </div>
+
+                <div class="progress-stat">
+                    <span>Latest Score</span>
+                    <strong>{{ match_history[0][2] }}%</strong>
+                </div>
+
+                {% if match_history|length > 1 %}
+
+                <div class="progress-stat">
+                    <span>Previous Score</span>
+                    <strong>{{ match_history[1][2] }}%</strong>
+                </div>
+
+                {% else %}
+
+                <div class="progress-stat">
+                    <span>Previous Score</span>
+                    <strong>--</strong>
+                </div>
+
+                {% endif %}
+
+            </div>
+
+            {% if match_history|length > 1 %}
+
+            {% if match_history[0][2] is not none and match_history[1][2] is not none and match_history[0][2] >
+            match_history[1][2] %}
+            <p class="progress-message">
+                📈 Great progress! Your latest compatibility score has improved.
+            </p>
+
+            {% elif match_history[0][2] is not none and match_history[1][2] is not none and match_history[0][2] <
+                match_history[1][2] %} <p class="progress-message">
+                💪 Keep improving your skills to increase your compatibility score.
+                </p>
+
+                {% else %}
+
+                <p class="progress-message">
+                    🎯 Your compatibility score is consistent. Keep building your skills.
+                </p>
+
+                {% endif %}
+
+                {% else %}
+
+                <p class="progress-message">
+                    🚀 Complete more job analyses to track your career progress.
+                </p>
+
+                {% endif %}
+                {% endif %}
+
+        </section>
+        <!-- TOP SKILLS -->
+
+        <section class="top-skills-section">
+
+            <p class="section-label">YOUR STRENGTHS</p>
+
+            <h2>⭐ Top Skills Detected</h2>
+
+            {% if detected_skills %}
+
+            <div class="top-skills-grid">
+
+                {% for skill in detected_skills %}
+
+                <div class="top-skill-card">
+                    <span class="top-skill-icon">✓</span>
+                    <span class="top-skill-name">{{ skill|title }}</span>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="no-top-skills">
+                <span>📄</span>
+                <p>Upload your resume to discover your strongest skills.</p>
+            </div>
+
+            {% endif %}
+
+        </section>
+        <!-- QUICK ACTIONS -->
+
+        <section class="quick-actions">
+
+            <p class="section-label">
+                QUICK ACTIONS
+            </p>
+
+            <h2>
+                What would you like to do?
+            </h2>
+
+            <div class="quick-grid">
+
+                <a href="{{ url_for('upload_resume') }}" class="quick-card">
+
+                    <span>📄</span>
+
+                    <div>
+                        <h3>Analyze Resume</h3>
+
+                        <p>
+                            Discover your skills and career compatibility.
+                        </p>
+                    </div>
+
+                    <strong>→</strong>
+
+                </a>
+
+
+                <a href="{{ url_for('opportunities') }}" class="quick-card">
+
+
+                    <span>💼</span>
+
+                    <div>
+                        <h3>Find Opportunities</h3>
+
+                        <p>
+                            Discover jobs and internships matching your skills.
+                        </p>
+                    </div>
+
+                    <strong>→</strong>
+
+                </a>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</body>
+
+</html>

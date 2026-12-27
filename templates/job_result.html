@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Job Match Result - CareerMatch AI</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body class="jr-page">
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="jr-navbar">
+
+        <a href="{{ url_for('dashboard') }}" class="jr-brand">
+
+            <div class="jr-brand-icon">
+                ✦
+            </div>
+
+            <div class="jr-brand-text">
+
+                <strong>
+                    CareerMatch <span>AI</span>
+                </strong>
+
+                <small>
+                    AI Career Intelligence
+                </small>
+
+            </div>
+
+        </a>
+
+
+        <div class="jr-status">
+
+            <span class="jr-status-dot"></span>
+
+            ANALYSIS COMPLETE
+
+        </div>
+
+
+        <a href="{{ url_for('dashboard') }}" class="jr-dashboard-btn">
+
+            Dashboard
+
+        </a>
+
+    </nav>
+
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="jr-main">
+
+
+        <!-- ================= HERO ================= -->
+
+        <section class="jr-hero">
+
+
+            <div class="jr-hero-content">
+
+                <p class="jr-eyebrow">
+                    AI JOB COMPATIBILITY REPORT
+                </p>
+
+
+                <h1>
+                    Your Resume
+                    <span>Meets AI Analysis.</span>
+                </h1>
+
+
+                <p class="jr-hero-description">
+
+                    Your resume has been compared with the selected
+                    job using skill matching and semantic AI analysis.
+
+                </p>
+
+
+                <div class="jr-tags">
+
+                    <span>✓ Resume Analyzed</span>
+
+                    <span>✓ Skills Compared</span>
+
+                    <span>✓ AI Analysis Complete</span>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- SCORE -->
+
+            <div class="jr-score-area">
+
+                <div class="jr-score-ring">
+
+                    <div class="jr-score-center">
+
+                        <small>
+                            FINAL SCORE
+                        </small>
+
+                        <strong>
+                            {{ final_match_percentage }}%
+                        </strong>
+
+                        <span>
+                            Compatibility
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ================= SCORE BREAKDOWN ================= -->
+
+        <section class="jr-section">
+
+
+            <div class="jr-heading">
+
+                <p>
+                    SCORE BREAKDOWN
+                </p>
+
+                <h2>
+                    Understand your compatibility
+                </h2>
+
+                <span>
+                    Your final score combines skill compatibility
+                    and AI semantic similarity.
+                </span>
+
+            </div>
+
+
+            <div class="jr-score-grid">
+
+
+                <div class="jr-score-card">
+
+                    <div class="jr-card-icon">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <small>
+                            SKILL MATCH
+                        </small>
+
+                        <strong>
+                            {{ match_percentage }}%
+                        </strong>
+
+                        <p>
+                            Required skills found in your resume
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="jr-score-card">
+
+                    <div class="jr-card-icon purple">
+                        ✦
+                    </div>
+
+                    <div>
+
+                        <small>
+                            AI SEMANTIC MATCH
+                        </small>
+
+                        <strong>
+                            {{ ai_match_percentage }}%
+                        </strong>
+
+                        <p>
+                            Resume and job description similarity
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="jr-score-card highlight">
+
+                    <div class="jr-card-icon gold">
+                        ★
+                    </div>
+
+                    <div>
+
+                        <small>
+                            FINAL COMPATIBILITY
+                        </small>
+
+                        <strong>
+                            {{ final_match_percentage }}%
+                        </strong>
+
+                        <p>
+                            Combined compatibility result
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= MATCHED + MISSING ================= -->
+
+        <section class="jr-two-column">
+
+
+            <!-- MATCHED SKILLS -->
+
+            <div class="jr-panel">
+
+                <div class="jr-panel-title">
+
+                    <div class="jr-panel-icon success">
+                        ✓
+                    </div>
+
+                    <div>
+
+                        <small>
+                            YOUR STRENGTHS
+                        </small>
+
+                        <h2>
+                            Matched Skills
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                {% if matched_skills %}
+
+                <div class="jr-skill-list">
+
+                    {% for skill in matched_skills %}
+
+                    <span class="jr-skill-chip">
+                        ✓ {{ skill|title }}
+                    </span>
+
+                    {% endfor %}
+
+                </div>
+
+                {% else %}
+
+                <p class="jr-empty">
+                    No matching skills found.
+                </p>
+
+                {% endif %}
+
+            </div>
+
+
+
+            <!-- MISSING SKILLS -->
+
+            <div class="jr-panel">
+
+                <div class="jr-panel-title">
+
+                    <div class="jr-panel-icon warning">
+                        !
+                    </div>
+
+                    <div>
+
+                        <small>
+                            DEVELOPMENT AREAS
+                        </small>
+
+                        <h2>
+                            Skill Gaps
+                        </h2>
+
+                    </div>
+
+                </div>
+
+
+                {% if missing_skills %}
+
+                <div class="jr-gap-list">
+
+                    {% for skill in missing_skills %}
+
+                    <div class="jr-gap-chip">
+
+                        <span>
+                            +
+                        </span>
+
+                        {{ skill|title }}
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+                {% else %}
+
+                <div class="jr-success-message">
+
+                    <strong>
+                        Great match!
+                    </strong>
+
+                    <p>
+                        No major skill gaps were detected.
+                    </p>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- ================= EXPLAINABLE AI ================= -->
+
+        <section class="jr-section jr-ai-section">
+
+
+            <div class="jr-ai-heading">
+
+                <div>
+
+                    <p>
+                        EXPLAINABLE AI
+                    </p>
+
+                    <h2>
+                        Why did AI give this score?
+                    </h2>
+
+                    <span>
+                        These features contributed to the similarity
+                        between your resume and the job description.
+                    </span>
+
+                </div>
+
+
+                <div class="jr-ai-badge">
+                    AI
+                </div>
+
+            </div>
+
+
+            {% if shap_explanation %}
+
+            <div class="jr-explanation-grid">
+
+                {% for item in shap_explanation %}
+
+                <div class="jr-explanation-card">
+
+                    <div class="jr-explanation-top">
+
+                        <strong>
+                            {{ item.feature|title }}
+                        </strong>
+
+                        <span>
+                            {{ item.contribution }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="jr-explanation-bar">
+
+                        <div class="jr-explanation-fill"></div>
+
+                    </div>
+
+                    <small>
+                        Contribution to semantic similarity
+                    </small>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="jr-empty-ai">
+
+                No significant matching features were found.
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+
+        <!-- ================= COURSES ================= -->
+
+        <section class="jr-section">
+
+
+            <div class="jr-heading">
+
+                <p>
+                    PERSONALIZED LEARNING
+                </p>
+
+                <h2>
+                    Recommended Courses
+                </h2>
+
+                <span>
+                    Learning resources based on your identified skill gaps.
+                </span>
+
+            </div>
+
+
+            {% if recommendations %}
+            <div class="jr-platform-filter">
+                <h3>Filter by Platform</h3>
+
+                <label>
+                    <input type="checkbox" class="platform-check" value="coursera" checked>
+                    Coursera
+                </label>
+
+                <label>
+                    <input type="checkbox" class="platform-check" value="udemy" checked>
+                    Udemy
+                </label>
+
+                <label>
+                    <input type="checkbox" class="platform-check" value="kaggle" checked>
+                    Kaggle
+                </label>
+
+                <label>
+                    <input type="checkbox" class="platform-check" value="microsoft learn" checked>
+                    Microsoft Learn
+                </label>
+
+                <label>
+                    <input type="checkbox" class="platform-check" value="tableau learning" checked>
+                    Tableau Learning
+                </label>
+
+                <label>
+                    <input type="checkbox" class="platform-check" value="freecodecamp" checked>
+                    freeCodeCamp
+                </label>
+
+                <label>
+                    <input type="checkbox" class="platform-check" value="github skills" checked>
+                    GitHub Skills
+                </label>
+
+                <label>
+                    <input type="checkbox" class="platform-check" value="aws skill builder" checked>
+                    AWS Skill Builder
+                </label>
+                <label>
+                    <input type="checkbox" class="platform-check" value="nptel" checked>
+                    NPTEL
+                </label>
+                <div class="jr-add-platform">
+                    <input type="text" id="newPlatform" placeholder="Enter platform name">
+
+                    <button type="button" id="addPlatformBtn">
+                        + Add Platform
+                    </button>
+                </div>
+
+                <p id="platformMessage"></p>
+            </div>
+            <div class="jr-course-grid">
+
+                {% for course in recommendations %}
+
+                <div class="jr-course-card" data-platform="{{ course.platform | lower }}">
+
+
+                    <div class="jr-course-icon">
+                        📚
+                    </div>
+
+
+                    <div class="jr-course-content">
+
+                        <small>
+                            {{ course.skill|title }}
+                        </small>
+
+                        <h3>
+                            {{ course.course }}
+                        </h3>
+
+
+                        <div class="jr-course-info">
+
+                            <span>
+                                🌐 {{ course.platform }}
+                            </span>
+
+                            <span>
+                                📊 {{ course.level }}
+                            </span>
+
+                        </div>
+
+
+                        <a href="{{ course.url }}" target="_blank">
+
+                            Learn Now →
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="jr-no-data">
+
+                <strong>
+                    🎉 No major learning gaps!
+                </strong>
+
+                <span>
+                    Keep improving your existing skills through projects and practice.
+                </span>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+        <!-- ================= PROJECT SUGGESTIONS ================= -->
+        <section class="jr-section">
+            <div class="jr-heading">
+                <p>PERSONALIZED PRACTICE</p>
+                <h2>Projects to Build Your Missing Skills</h2>
+                <span>
+                    Practice your skill gaps with these suggested projects.
+                </span>
+            </div>
+
+            {% if project_recommendations %}
+            <div class="jr-course-grid">
+                {% for item in project_recommendations %}
+                <div class="jr-course-card">
+                    <div class="jr-course-icon">💡</div>
+
+                    <div class="jr-course-content">
+                        <small>{{ item.skill | title }}</small>
+
+                        <h3>{{ item.project }}</h3>
+
+                        <p>{{ item.description }}</p>
+
+                        <div class="jr-course-info">
+                            <span>🛠️ Practice Project</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+            {% else %}
+            <div class="jr-no-data">
+                <strong>🎉 No project suggestions available yet.</strong>
+                <span>
+                    Project ideas will appear when a supported skill gap is detected.
+                </span>
+            </div>
+            {% endif %}
+        </section>
+
+
+        <!-- ================= RECOMMENDED JOBS ================= -->
+
+        <section class="jr-section">
+
+
+            <div class="jr-heading">
+
+                <p>
+                    CAREER OPPORTUNITIES
+                </p>
+
+                <h2>
+                    Recommended Jobs & Internships
+                </h2>
+
+                <span>
+                    Other opportunities that match your resume skills.
+                </span>
+
+            </div>
+
+
+            {% if recommended_jobs %}
+
+            <div class="jr-job-grid">
+
+                {% for job in recommended_jobs %}
+
+                <div class="jr-job-card">
+
+
+                    <div class="jr-job-top">
+
+                        <div class="jr-company-icon">
+                            💼
+                        </div>
+
+                        <div class="jr-job-match">
+
+                            {{ job.match_percentage }}%
+
+                            <small>
+                                Match
+                            </small>
+
+                        </div>
+
+                    </div>
+
+
+                    <h3>
+                        {{ job.title }}
+                    </h3>
+
+
+                    <p class="jr-company">
+                        {{ job.company }}
+                    </p>
+
+
+                    <div class="jr-job-details">
+
+                        <span>
+                            📍 {{ job.location }}
+                        </span>
+
+                        <span>
+                            💼 {{ job.type }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="jr-job-skills">
+
+                        <strong>
+                            Matched Skills
+                        </strong>
+
+                        <p>
+
+                            {% if job.matched_skills %}
+
+                            {{ job.matched_skills|join(", ")|title }}
+
+                            {% else %}
+
+                            No matching skills
+
+                            {% endif %}
+
+                        </p>
+
+                    </div>
+
+
+                    <p class="jr-why">
+                        {{ job.why_recommended }}
+                    </p>
+
+
+                    <div class="job-apply-links">
+
+                        {% if job.apply_links %}
+
+                        {% for platform, url in job.apply_links.items() %}
+
+                        <a href="{{ url }}" target="_blank" rel="noopener noreferrer" class="job-apply-btn">
+
+                            {{ platform }}
+
+                        </a>
+
+                        {% endfor %}
+
+                        {% else %}
+
+                        <a href="{{ job.apply_url }}" target="_blank" rel="noopener noreferrer" class="job-apply-btn">
+
+                            Apply Now
+
+                        </a>
+
+                        {% endif %}
+
+                    </div>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="jr-no-data">
+
+                <strong>
+                    🔍 No matching opportunities yet
+                </strong>
+
+                <span>
+                    Improve your skills and re-analyze your resume to discover more roles.
+                </span>
+
+            </div>
+
+            {% endif %}
+
+        </section>
+
+
+
+        <!-- ================= ACTION PLAN ================= -->
+
+        <section class="jr-action-section">
+
+
+            <div class="jr-heading">
+
+                <p>
+                    YOUR NEXT MOVE
+                </p>
+
+                <h2>
+                    Career Action Plan
+                </h2>
+
+                <span>
+                    Use this result to decide your next practical step.
+                </span>
+
+            </div>
+
+
+            <div class="jr-action-grid">
+
+
+                <div class="jr-action-card">
+
+                    <div class="jr-action-number">
+                        01
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Understand
+                        </h3>
+
+                        {% if missing_skills %}
+
+                        <p>
+                            Focus on your identified skill gaps:
+                            <strong>
+                                {{ missing_skills|join(", ")|title }}
+                            </strong>
+                        </p>
+
+                        {% else %}
+
+                        <p>
+                            Your core skills already match the selected role.
+                        </p>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="jr-action-card">
+
+                    <div class="jr-action-number">
+                        02
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Improve
+                        </h3>
+
+                        <p>
+                            Use the recommended learning resources and
+                            build practical projects.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+
+                <div class="jr-action-card">
+
+                    <div class="jr-action-number">
+                        03
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            Explore
+                        </h3>
+
+                        <p>
+                            Check matching jobs and internships and
+                            continue improving your resume.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ================= BACK ================= -->
+
+        <a href="{{ url_for('dashboard') }}" class="jr-back-btn">
+
+            ← Back to Career Dashboard
+
+        </a>
+
+
+    </main>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const platformFilter = document.querySelector(".jr-platform-filter");
+            const platformInput = document.getElementById("newPlatform");
+            const addButton = document.getElementById("addPlatformBtn");
+            const message = document.getElementById("platformMessage");
+            const addPlatformBox = document.querySelector(".jr-add-platform");
+
+            function getCheckboxes() {
+                return document.querySelectorAll(".platform-check");
+            }
+
+            // Filter courses based on selected platforms
+            function filterCourses() {
+                const selectedPlatforms = Array.from(getCheckboxes())
+                    .filter(checkbox => checkbox.checked)
+                    .map(checkbox => checkbox.value.trim().toLowerCase());
+
+                document.querySelectorAll(".jr-course-card").forEach(card => {
+                    const platform = card.dataset.platform.trim().toLowerCase();
+
+                    card.style.display =
+                        selectedPlatforms.includes(platform) ? "" : "none";
+                });
+            }
+
+            // Check whether a platform name already exists
+            function platformExists(name, currentCheckbox = null) {
+                return Array.from(getCheckboxes()).some(checkbox =>
+                    checkbox !== currentCheckbox &&
+                    checkbox.value.trim().toLowerCase() === name.trim().toLowerCase()
+                );
+            }
+
+            // Create a custom platform with Edit and Delete buttons
+            function createPlatform(platformName) {
+                const label = document.createElement("label");
+                label.className = "custom-platform";
+
+                const checkbox = document.createElement("input");
+                checkbox.type = "checkbox";
+                checkbox.className = "platform-check";
+                checkbox.value = platformName.toLowerCase();
+                checkbox.checked = true;
+
+                const nameSpan = document.createElement("span");
+                nameSpan.className = "platform-name";
+                nameSpan.textContent = platformName;
+
+                const editButton = document.createElement("button");
+                editButton.type = "button";
+                editButton.textContent = "Edit";
+                editButton.className = "platform-edit-btn";
+
+                const deleteButton = document.createElement("button");
+                deleteButton.type = "button";
+                deleteButton.textContent = "Delete";
+                deleteButton.className = "platform-delete-btn";
+
+                // Edit platform
+                editButton.addEventListener("click", function (event) {
+                    event.preventDefault();
+
+                    const updatedName = prompt(
+                        "Enter the new platform name:",
+                        nameSpan.textContent
+                    );
+
+                    if (updatedName === null) return;
+
+                    const newName = updatedName.trim();
+
+                    if (newName === "") {
+                        message.textContent = "Platform name cannot be empty.";
+                        return;
+                    }
+
+                    if (platformExists(newName, checkbox)) {
+                        message.textContent = "This platform already exists!";
+                        return;
+                    }
+
+                    nameSpan.textContent = newName;
+                    checkbox.value = newName.toLowerCase();
+
+                    message.textContent = "Platform updated successfully!";
+                    filterCourses();
+                });
+
+                // Delete platform
+                deleteButton.addEventListener("click", function (event) {
+                    event.preventDefault();
+
+                    const platformName = nameSpan.textContent;
+
+                    const confirmDelete = confirm(
+                        "Are you sure you want to delete " + platformName + "?"
+                    );
+
+                    if (!confirmDelete) return;
+
+                    label.remove();
+
+                    message.textContent =
+                        platformName + " deleted successfully!";
+
+                    filterCourses();
+                });
+
+                checkbox.addEventListener("change", filterCourses);
+
+                label.appendChild(checkbox);
+                label.appendChild(nameSpan);
+                label.appendChild(editButton);
+                label.appendChild(deleteButton);
+
+                platformFilter.insertBefore(label, addPlatformBox);
+            }
+
+            // Add a new platform
+            function addPlatform() {
+                const platformName = platformInput.value.trim();
+
+                if (platformName === "") {
+                    message.textContent = "Please enter a platform name.";
+                    return;
+                }
+
+                if (platformExists(platformName)) {
+                    message.textContent = "Platform already exists!";
+                    return;
+                }
+
+                createPlatform(platformName);
+
+                platformInput.value = "";
+                message.textContent =
+                    platformName + " added successfully!";
+
+                filterCourses();
+            }
+
+            // Existing platform filters
+            getCheckboxes().forEach(checkbox => {
+                checkbox.addEventListener("change", filterCourses);
+            });
+
+            addButton.addEventListener("click", addPlatform);
+
+            platformInput.addEventListener("keydown", function (event) {
+                if (event.key === "Enter") {
+                    event.preventDefault();
+                    addPlatform();
+                }
+            });
+
+            filterCourses();
+        });
+    </script>
+</body>
+
+</html>

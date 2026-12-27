@@ -1,0 +1,599 @@
+[
+    {
+        "skill": "python",
+        "course": "Python for Beginners",
+        "platform": "Kaggle",
+        "level": "Beginner",
+        "url": "https://www.kaggle.com/learn/python"
+    },
+    {
+        "skill": "python",
+        "course": "Python Programming",
+        "platform": "freeCodeCamp",
+        "level": "Beginner",
+        "url": "https://www.freecodecamp.org/learn/"
+    },
+    {
+        "skill": "python",
+        "course": "Python Learning Resources",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=python+for+beginners"
+    },
+    {
+        "skill": "python",
+        "course": "Python Course",
+        "platform": "Infosys Springboard",
+        "level": "Beginner",
+        "url": "https://infyspringboard.onwingspan.com/"
+    },
+    {
+        "skill": "sql",
+        "course": "SQL Learning",
+        "platform": "Kaggle",
+        "level": "Beginner",
+        "url": "https://www.kaggle.com/learn/intro-to-sql"
+    },
+    {
+        "skill": "sql",
+        "course": "SQL Tutorials",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=SQL+for+beginners"
+    },
+    {
+        "skill": "data analysis",
+        "course": "Data Analysis with Python",
+        "platform": "freeCodeCamp",
+        "level": "Beginner",
+        "url": "https://www.freecodecamp.org/learn/"
+    },
+    {
+        "skill": "data analysis",
+        "course": "Data Analysis Learning",
+        "platform": "Coursera",
+        "level": "Beginner",
+        "url": "https://www.coursera.org/search?query=data%20analysis"
+    },
+    {
+        "skill": "data analytics",
+        "course": "Data Analytics Courses",
+        "platform": "Simplilearn",
+        "level": "Beginner",
+        "url": "https://www.simplilearn.com/"
+    },
+    {
+        "skill": "pandas",
+        "course": "Pandas",
+        "platform": "Kaggle",
+        "level": "Beginner",
+        "url": "https://www.kaggle.com/learn/pandas"
+    },
+    {
+        "skill": "machine learning",
+        "course": "Intro to Machine Learning",
+        "platform": "Kaggle",
+        "level": "Beginner",
+        "url": "https://www.kaggle.com/learn/intro-to-machine-learning"
+    },
+    {
+        "skill": "machine learning",
+        "course": "Machine Learning Courses",
+        "platform": "Coursera",
+        "level": "Beginner",
+        "url": "https://www.coursera.org/search?query=machine%20learning"
+    },
+    {
+        "skill": "power bi",
+        "course": "Get Started with Power BI",
+        "platform": "Microsoft Learn",
+        "level": "Beginner",
+        "url": "https://learn.microsoft.com/en-us/training/powerplatform/power-bi"
+    },
+    {
+        "skill": "tableau",
+        "course": "Tableau Learning",
+        "platform": "Tableau Learning",
+        "level": "Beginner",
+        "url": "https://www.tableau.com/learn/training"
+    },
+    {
+        "skill": "git",
+        "course": "Introduction to Git",
+        "platform": "GitHub Skills",
+        "level": "Beginner",
+        "url": "https://skills.github.com/"
+    },
+    {
+        "skill": "github",
+        "course": "GitHub Skills",
+        "platform": "GitHub Skills",
+        "level": "Beginner",
+        "url": "https://skills.github.com/"
+    },
+    {
+        "skill": "aws",
+        "course": "AWS Cloud Learning",
+        "platform": "AWS Skill Builder",
+        "level": "Beginner",
+        "url": "https://skillbuilder.aws/"
+    },
+    {
+        "skill": "java",
+        "course": "Java Programming",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=Java+programming+for+beginners"
+    },
+    {
+        "skill": "django",
+        "course": "Django Tutorials",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=Django+for+beginners"
+    },
+    {
+        "skill": "excel",
+        "course": "Excel Learning",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=Excel+for+beginners"
+    },
+    {
+        "skill": "numpy",
+        "course": "NumPy Learning",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=NumPy+tutorial"
+    },
+    {
+        "skill": "matplotlib",
+        "course": "Matplotlib Tutorial",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=Matplotlib+tutorial"
+    },
+    {
+        "skill": "seaborn",
+        "course": "Seaborn Data Visualization",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=Seaborn+Python+tutorial"
+    },
+    {
+        "skill": "deep learning",
+        "course": "Deep Learning Courses",
+        "platform": "Coursera",
+        "level": "Intermediate",
+        "url": "https://www.coursera.org/search?query=deep%20learning"
+    },
+    {
+        "skill": "artificial intelligence",
+        "course": "Artificial Intelligence Learning",
+        "platform": "Coursera",
+        "level": "Beginner",
+        "url": "https://www.coursera.org/search?query=artificial%20intelligence"
+    },
+    {
+        "skill": "mongodb",
+        "course": "MongoDB Learning",
+        "platform": "MongoDB University",
+        "level": "Beginner",
+        "url": "https://learn.mongodb.com/"
+    },
+    {
+        "skill": "mysql",
+        "course": "MySQL Tutorial",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=MySQL+tutorial+for+beginners"
+    },
+    {
+        "skill": "c++",
+        "course": "C++ Programming",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=C%2B%2B+programming+for+beginners"
+    },
+    {
+        "skill": "html",
+        "course": "HTML Tutorial",
+        "platform": "freeCodeCamp",
+        "level": "Beginner",
+        "url": "https://www.freecodecamp.org/learn/"
+    },
+    {
+        "skill": "css",
+        "course": "CSS Tutorial",
+        "platform": "freeCodeCamp",
+        "level": "Beginner",
+        "url": "https://www.freecodecamp.org/learn/"
+    },
+    {
+        "skill": "javascript",
+        "course": "JavaScript Tutorial",
+        "platform": "freeCodeCamp",
+        "level": "Beginner",
+        "url": "https://www.freecodecamp.org/learn/"
+    },
+    {
+        "skill": "react",
+        "course": "React Learning",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=React+JS+for+beginners"
+    },
+    {
+        "skill": "flask",
+        "course": "Flask Web Development",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=Python+Flask+tutorial"
+    },
+    {
+        "skill": "tensorflow",
+        "course": "TensorFlow Tutorials",
+        "platform": "TensorFlow",
+        "level": "Intermediate",
+        "url": "https://www.tensorflow.org/tutorials"
+    },
+    {
+        "skill": "pytorch",
+        "course": "PyTorch Tutorials",
+        "platform": "PyTorch",
+        "level": "Intermediate",
+        "url": "https://pytorch.org/tutorials/"
+    },
+    {
+        "skill": "azure",
+        "course": "Azure Fundamentals",
+        "platform": "Microsoft Learn",
+        "level": "Beginner",
+        "url": "https://learn.microsoft.com/en-us/training/azure/"
+    },
+    {
+        "skill": "data analytics",
+        "course": "Data Analytics Learning",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=data+analytics+for+beginners"
+    },
+    {
+        "skill": "machine learning",
+        "course": "Machine Learning Tutorials",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=machine+learning+for+beginners"
+    },
+    {
+        "skill": "java",
+        "course": "Java Programming Course",
+        "platform": "Coursera",
+        "level": "Beginner",
+        "url": "https://www.coursera.org/search?query=java%20programming"
+    },
+    {
+        "skill": "sql",
+        "course": "SQL Courses",
+        "platform": "Coursera",
+        "level": "Beginner",
+        "url": "https://www.coursera.org/search?query=SQL"
+    },
+    {
+        "skill": "excel",
+        "course": "Excel Training",
+        "platform": "Microsoft Learn",
+        "level": "Beginner",
+        "url": "https://support.microsoft.com/en-us/excel"
+    },
+    {
+        "skill": "power bi",
+        "course": "Power BI Learning",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=Power+BI+for+beginners"
+    },
+    {
+        "skill": "tableau",
+        "course": "Tableau Tutorials",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=Tableau+for+beginners"
+    },
+    {
+        "skill": "git",
+        "course": "Git Tutorial",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=Git+and+GitHub+for+beginners"
+    },
+    {
+        "skill": "aws",
+        "course": "AWS Cloud Training",
+        "platform": "AWS Skill Builder",
+        "level": "Beginner",
+        "url": "https://skillbuilder.aws/"
+    },
+    {
+        "skill": "django",
+        "course": "Django Web Development",
+        "platform": "YouTube",
+        "level": "Beginner",
+        "url": "https://www.youtube.com/results?search_query=Django+web+development+tutorial"
+    },
+    {
+        "skill": "artificial intelligence",
+        "course": "AI Learning Resources",
+        "platform": "Infosys Springboard",
+        "level": "Beginner",
+        "url": "https://infyspringboard.onwingspan.com/"
+    },
+    {
+        "skill": "python",
+        "course": "Python Learning Resources",
+        "platform": "Microsoft Learn",
+        "level": "Beginner",
+        "url": "https://learn.microsoft.com/en-us/training/browse/?terms=python"
+    },
+    {
+        "skill": "data analysis",
+        "course": "Data Analysis Learning",
+        "platform": "Kaggle",
+        "level": "Beginner",
+        "url": "https://www.kaggle.com/learn"
+    },
+    {
+        "skill": "machine learning",
+        "course": "Machine Learning Learning Path",
+        "platform": "Microsoft Learn",
+        "level": "Beginner",
+        "url": "https://learn.microsoft.com/en-us/training/browse/?terms=machine%20learning"
+    },
+    {
+        "skill": "statistics",
+        "course": "Statistics Fundamentals",
+        "platform": "Khan Academy",
+        "level": "Beginner",
+        "url": "https://www.khanacademy.org/math/statistics-probability"
+    },
+    {
+        "skill": "data visualization",
+        "course": "Data Visualization with Python",
+        "platform": "freeCodeCamp",
+        "level": "Beginner",
+        "url": "https://www.freecodecamp.org/learn/"
+    },
+    {
+        "skill": "natural language processing",
+        "course": "Natural Language Processing",
+        "platform": "Hugging Face",
+        "level": "Intermediate",
+        "url": "https://huggingface.co/learn"
+    },
+    {
+        "skill": "computer vision",
+        "course": "Computer Vision Learning",
+        "platform": "OpenCV",
+        "level": "Intermediate",
+        "url": "https://docs.opencv.org/"
+    },
+    {
+        "skill": "deep learning",
+        "course": "Deep Learning Tutorials",
+        "platform": "PyTorch",
+        "level": "Intermediate",
+        "url": "https://pytorch.org/tutorials/"
+    },
+    {
+        "skill": "scikit-learn",
+        "course": "Machine Learning Tutorials",
+        "platform": "Scikit-learn",
+        "level": "Beginner",
+        "url": "https://scikit-learn.org/stable/tutorial/"
+    },
+    {
+        "skill": "power bi dax",
+        "course": "DAX Learning Resources",
+        "platform": "Microsoft Learn",
+        "level": "Intermediate",
+        "url": "https://learn.microsoft.com/en-us/dax/"
+    },
+    {
+        "skill": "tableau",
+        "course": "Tableau Learning",
+        "platform": "Tableau",
+        "level": "Beginner",
+        "url": "https://www.tableau.com/learn"
+    },
+    {
+        "skill": "postgresql",
+        "course": "PostgreSQL Tutorial",
+        "platform": "PostgreSQL",
+        "level": "Beginner",
+        "url": "https://www.postgresql.org/docs/"
+    },
+    {
+        "skill": "linux",
+        "course": "Linux Command Line Basics",
+        "platform": "Linux Journey",
+        "level": "Beginner",
+        "url": "https://linuxjourney.com/"
+    },
+    {
+        "skill": "docker",
+        "course": "Docker Getting Started",
+        "platform": "Docker",
+        "level": "Beginner",
+        "url": "https://docs.docker.com/get-started/"
+    },
+    {
+        "skill": "fastapi",
+        "course": "FastAPI Tutorial",
+        "platform": "FastAPI",
+        "level": "Intermediate",
+        "url": "https://fastapi.tiangolo.com/tutorial/"
+    },
+    {
+        "skill": "rest api",
+        "course": "REST API Fundamentals",
+        "platform": "Postman",
+        "level": "Beginner",
+        "url": "https://learning.postman.com/"
+    },
+    {
+        "skill": "data structures",
+        "course": "Python Data Structures",
+        "platform": "freeCodeCamp",
+        "level": "Beginner",
+        "url": "https://www.freecodecamp.org/learn/"
+    },
+    {
+        "skill": "algorithms",
+        "course": "Algorithms Learning Resources",
+        "platform": "Khan Academy",
+        "level": "Beginner",
+        "url": "https://www.khanacademy.org/computing/computer-science/algorithms"
+    },
+    {
+        "skill": "exploratory data analysis",
+        "course": "Exploratory Data Analysis",
+        "platform": "Kaggle",
+        "level": "Beginner",
+        "url": "https://www.kaggle.com/learn"
+    },
+    {
+        "skill": "big data",
+        "course": "Big Data Fundamentals",
+        "platform": "IBM",
+        "level": "Beginner",
+        "url": "https://www.ibm.com/think/topics/big-data"
+    },
+    {
+        "skill": "apache spark",
+        "course": "Apache Spark Documentation",
+        "platform": "Apache Spark",
+        "level": "Intermediate",
+        "url": "https://spark.apache.org/docs/latest/"
+    },
+    {
+        "skill": "generative ai",
+        "course": "Generative AI Learning",
+        "platform": "Google Cloud",
+        "level": "Beginner",
+        "url": "https://www.cloudskillsboost.google/"
+    },
+    {
+        "skill": "prompt engineering",
+        "course": "Prompt Engineering Guide",
+        "platform": "DAIR.AI",
+        "level": "Beginner",
+        "url": "https://www.promptingguide.ai/"
+    },
+    {
+        "skill": "microsoft excel",
+        "course": "Excel Training",
+        "platform": "Microsoft Learn",
+        "level": "Beginner",
+        "url": "https://support.microsoft.com/en-us/excel"
+    },
+    
+    {
+        "skill": "python",
+        "course": "Programming, Data Structures and Algorithms Using Python",
+        "platform": "NPTEL",
+        "level": "Beginner",
+        "url": "https://onlinecourses.nptel.ac.in/noc26_cs109/preview"
+    },
+    {
+        "skill": "data analysis",
+        "course": "Data Analytics with Python",
+        "platform": "NPTEL",
+        "level": "Intermediate",
+        "url": "https://onlinecourses.nptel.ac.in/noc26_cs86/preview"
+    },
+    {
+        "skill": "data analytics",
+        "course": "Data Analytics with Python",
+        "platform": "NPTEL",
+        "level": "Intermediate",
+        "url": "https://onlinecourses.nptel.ac.in/noc26_cs86/preview"
+    },
+    {
+        "skill": "data science",
+        "course": "Python for Data Science",
+        "platform": "NPTEL",
+        "level": "Intermediate",
+        "url": "https://onlinecourses.nptel.ac.in/noc26_cs80/preview"
+    },
+    {
+        "skill": "machine learning",
+        "course": "Introduction to Machine Learning",
+        "platform": "NPTEL",
+        "level": "Intermediate",
+        "url": "https://nptel.ac.in/courses/106106139"
+    },
+    {
+        "skill": "cloud computing",
+        "course": "Cloud Computing",
+        "platform": "NPTEL",
+        "level": "Intermediate",
+        "url": "https://onlinecourses.nptel.ac.in/noc26_cs55/preview"
+    },
+    {
+        "skill": "c",
+        "course": "Problem Solving through Programming in C",
+        "platform": "NPTEL",
+        "level": "Beginner",
+        "url": "https://nptel.ac.in/courses"
+    },
+    {
+        "skill": "java",
+        "course": "Programming in Java",
+        "platform": "NPTEL",
+        "level": "Beginner",
+        "url": "https://nptel.ac.in/courses"
+    },
+    {
+        "skill": "sql",
+        "course": "Data Base Management System",
+        "platform": "NPTEL",
+        "level": "Intermediate",
+        "url": "https://nptel.ac.in/courses"
+    },
+    {
+        "skill": "database",
+        "course": "Data Base Management System",
+        "platform": "NPTEL",
+        "level": "Intermediate",
+        "url": "https://nptel.ac.in/courses"
+    },
+    {
+        "skill": "data structures",
+        "course": "Programming, Data Structures and Algorithms Using Python",
+        "platform": "NPTEL",
+        "level": "Beginner",
+        "url": "https://onlinecourses.nptel.ac.in/noc26_cs109/preview"
+    },
+    {
+        "skill": "deep learning",
+        "course": "Deep Learning",
+        "platform": "NPTEL",
+        "level": "Advanced",
+        "url": "https://nptel.ac.in/courses"
+    },
+    {
+        "skill": "artificial intelligence",
+        "course": "Artificial Intelligence Search Methods for Problem Solving",
+        "platform": "NPTEL",
+        "level": "Intermediate",
+        "url": "https://nptel.ac.in/courses"
+    },
+    {
+        "skill": "data visualization",
+        "course": "Data Analytics with Python",
+        "platform": "NPTEL",
+        "level": "Intermediate",
+        "url": "https://onlinecourses.nptel.ac.in/noc26_cs86/preview"
+    }
+
+]
